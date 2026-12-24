@@ -164,5 +164,7 @@ $("amtR").oninput = renderR; $("amtX").oninput = renderX; $("amtU").oninput = re
 chipRow("chipsR", [50,100,200,500,1000]); chipRow("chipsX", [50,100,200,500,1000]); chipRow("chipsU", [50,100,200,500,1000]); all();
 fetch("rates.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(d => { if (d && d.sham > 0) { RATES = Object.assign({}, RATES, d); all(); } }).catch(() => {});
 </script>
+  <script data-goatcounter="https://zamzam.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
