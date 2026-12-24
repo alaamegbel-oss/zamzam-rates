@@ -2,90 +2,167 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حاسبة التحويل — زمزم للصرافة</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c5e7d">
+<title>حاسبة زمزم — حوالات وصرافة</title>
+<meta name="description" content="احسب كم يوصل لأهلك في سوريا بأسعار اليوم من زمزم للصرافة">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{--blue:#0b4fa3;--blue2:#1673d6;--ink:#10233f;--muted:#5d6b80;--line:#dbe3ee;--bg:#f3f6fb}
-  *{box-sizing:border-box} body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-  .wrap{max-width:460px;margin:0 auto;padding:20px 16px 40px}
-  .top{text-align:center;margin-bottom:14px} .top img{height:46px} .stamp{font-size:13px;color:var(--muted);margin-top:6px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
-  label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
-  .amt{width:100%;font-size:28px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-align:center;direction:ltr}
-  .amt:focus{outline:2px solid var(--blue2);border-color:transparent}
-  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-  .seg button,.methods button{font:inherit;font-size:15px;padding:11px;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;color:var(--ink)}
-  .seg button.on,.methods button.on{background:var(--blue);border-color:var(--blue);color:#fff}
-  .methods{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
-  .methods small{display:block;font-size:12px;opacity:.8;margin-top:2px;direction:ltr}
-  .res{background:var(--blue);color:#fff;border-radius:16px;padding:18px;text-align:center}
-  .res .big{font-size:34px;font-weight:600;direction:ltr;margin:4px 0}
-  .res .sub{font-size:14px;opacity:.85}
-  .note{font-size:13px;color:var(--muted);line-height:1.7;text-align:center}
-  .note a{color:var(--blue);text-decoration:none;direction:ltr;display:inline-block}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--d:#0c5e7d;--m:#1786a8;--l:#22a6cf;--ink:#1d2b36;--mut:#6b7b88;--line:#dce9f0;--bg:#eef4f8;--ok:#13893f}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:0 0 28px}
+.hero{background:linear-gradient(135deg,var(--d) 0%,var(--m) 55%,var(--l) 100%);color:#fff;padding:18px 18px 70px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.hero:after{content:'';position:absolute;left:-70px;bottom:-110px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.07)}
+.bar{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.bar img{height:40px;background:#fff;border-radius:12px;padding:4px 10px}
+.live{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;background:rgba(255,255,255,.15);padding:5px 11px;border-radius:99px}
+.dot{width:8px;height:8px;border-radius:50%;background:#5ff0a8;box-shadow:0 0 0 4px rgba(95,240,168,.25)}
+.hero h1{font-size:26px;font-weight:800;margin-top:20px;position:relative;z-index:1}
+.hero p{font-size:15px;opacity:.88;font-weight:600;position:relative;z-index:1}
+.panel{background:#fff;margin:-52px 14px 0;border-radius:22px;padding:16px;box-shadow:0 10px 28px rgba(12,94,125,.14);position:relative;z-index:2}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:14px;padding:4px;gap:4px}
+.seg button{font:inherit;font-size:15px;font-weight:700;border:0;background:transparent;color:var(--mut);padding:10px 6px;border-radius:11px;cursor:pointer}
+.seg button.on{background:#fff;color:var(--d);box-shadow:0 2px 8px rgba(12,94,125,.15)}
+.lab{font-size:14px;color:var(--mut);font-weight:600;margin:14px 2px 6px}
+.field{display:flex;align-items:center;border:2px solid var(--line);border-radius:16px;padding:4px 14px;transition:border-color .15s}
+.field:focus-within{border-color:var(--m)}
+.field input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:34px;font-weight:800;color:var(--ink);direction:ltr;text-align:left;background:transparent;padding:6px 0}
+.field .cur{font-size:16px;font-weight:700;color:var(--m);white-space:nowrap}
+.chips{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.chips button{font:inherit;font-size:14px;font-weight:700;border:1.5px solid var(--line);background:#fff;color:var(--ink);padding:5px 14px;border-radius:99px;cursor:pointer;direction:ltr}
+.chips button:active{background:var(--bg)}
+.list{margin:16px 14px 0;display:flex;flex-direction:column;gap:10px}
+.opt{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px;display:flex;align-items:center;gap:12px;position:relative}
+.opt.best{border-color:var(--m);box-shadow:0 6px 16px rgba(23,134,168,.15)}
+.badge{position:absolute;top:-10px;left:14px;background:var(--m);color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:99px}
+.logo{width:54px;height:40px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid var(--line);flex:none}
+.flag{width:54px;height:36px;border-radius:8px;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.2);overflow:hidden}
+.flag svg{width:100%;height:100%;display:block}
+.info{flex:1;min-width:0}
+.name{font-size:16px;font-weight:700}
+.rate{font-size:12px;color:var(--mut);font-weight:600}
+.val{text-align:left;flex:none}
+.num{font-size:22px;font-weight:800;color:var(--d);direction:ltr;line-height:1.2}
+.unit{font-size:12px;color:var(--mut);font-weight:600}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 14px 0}
+.cta a{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;font-size:15px;padding:13px;border-radius:14px}
+.call{background:var(--d);color:#fff}
+.wa{background:#fff;color:#128c4b;border:1.5px solid #bfe6cf}
+.cta svg{width:18px;height:18px}
+.note{font-size:12.5px;color:var(--mut);text-align:center;line-height:1.8;margin:16px 22px 0}
+.sec{margin:18px 14px 0}
+.sech{display:flex;align-items:center;gap:10px;margin:0 4px 10px}
+.sech .ic{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--d),var(--l));color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+.sech h2{font-size:18px;font-weight:800}
+.sech p{font-size:12.5px;color:var(--mut);font-weight:600}
+.card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 8px 22px rgba(12,94,125,.10);border:1px solid var(--line)}
+.card .list{margin:14px 0 0}
+.big{margin-top:14px;background:linear-gradient(135deg,var(--d),var(--m) 60%,var(--l));color:#fff;border-radius:18px;padding:16px;text-align:center}
+.big .t{font-size:14px;opacity:.9;font-weight:600}
+.big .n{font-size:34px;font-weight:800;direction:ltr;line-height:1.25}
+.big .r{font-size:12.5px;opacity:.85;font-weight:600}
+.hero{padding-bottom:26px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><img src="logo.png" alt="زمزم للصرافة"><div class="stamp" id="stamp"></div></div>
+  <header class="hero">
+    <div class="bar"><img src="logo.png" alt="زمزم للصرافة"><span class="live"><span class="dot"></span><span id="stamp">أسعار اليوم</span></span></div>
+    <h1>حاسبة زمزم</h1>
+    <p>حوالات سوريا وصرافة الليرة والدولار بأسعار اليوم</p>
+  </header>
 
-  <div class="card">
-    <div class="seg" id="dir">
-      <button data-d="fwd" class="on">عندي دينار</button>
-      <button data-d="rev">بدي يوصل مبلغ</button>
+  <section class="sec">
+    <div class="sech"><div><h2>حوالات إلى سوريا</h2><p>عبر شام والهرم</p></div></div>
+    <div class="card">
+      <div class="seg" id="dirR"><button class="on" data-d="fwd">بدي أرسل دينار</button><button data-d="rev">بدي يوصل مبلغ</button></div>
+      <div class="lab" id="labR">المبلغ اللي بدك ترسله</div>
+      <label class="field"><input id="amtR" type="text" inputmode="decimal" value="100"><span class="cur" id="curR">دينار أردني</span></label>
+      <div class="chips" id="chipsR"></div>
+      <div class="list" id="listR"></div>
     </div>
-    <label id="amtLabel" for="amt">المبلغ بالدينار الأردني</label>
-    <input class="amt" id="amt" type="number" inputmode="decimal" min="0" step="any" value="100">
-    <div class="methods" id="methods"></div>
-  </div>
+  </section>
 
-  <div class="res" aria-live="polite">
-    <div class="sub" id="resLabel"></div>
-    <div class="big" id="resVal">—</div>
-    <div class="sub" id="resRate"></div>
-  </div>
+  <section class="sec">
+    <div class="sech"><div><h2>بيع وشراء الليرة السورية</h2><p>صرافة نقدية في الفرع</p></div></div>
+    <div class="card">
+      <div class="seg" id="dirX"><button class="on" data-d="buy">بدي أشتري ليرة</button><button data-d="sell">بدي أبيع ليرة</button></div>
+      <div class="lab" id="labX">المبلغ اللي بتدفعه</div>
+      <label class="field"><input id="amtX" type="text" inputmode="decimal" value="100"><span class="cur" id="curX">دينار أردني</span></label>
+      <div class="chips" id="chipsX"></div>
+      <div class="big"><div class="t" id="resXt">بتاخذ تقريباً</div><div class="n" id="resXn">—</div><div class="r" id="resXr"></div></div>
+    </div>
+  </section>
 
-  <p class="note">الأسعار تقريبية وقد تتأخر أو تتغير بشكل مفاجئ.<br>للاستفسار تواصل مع مركز اتصال زمزم: <a href="tel:+962791001007">+962 79 100 1007</a></p>
+  <section class="sec">
+    <div class="sech"><div><h2>بيع وشراء الدولار الأمريكي</h2><p>صرافة نقدية في الفرع</p></div></div>
+    <div class="card">
+      <div class="seg" id="dirU"><button class="on" data-d="buy">بدي أشتري دولار</button><button data-d="sell">بدي أبيع دولار</button></div>
+      <div class="lab" id="labU">المبلغ اللي بتدفعه</div>
+      <label class="field"><input id="amtU" type="text" inputmode="decimal" value="100"><span class="cur" id="curU">دينار أردني</span></label>
+      <div class="chips" id="chipsU"></div>
+      <div class="big"><div class="t" id="resUt">بتاخذ تقريباً</div><div class="n" id="resUn">—</div><div class="r" id="resUr"></div></div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <a class="call" href="tel:+962791001007"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>اتصل بنا</a>
+    <a class="wa" href="https://wa.me/962791001007"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21l1.65-3.8A9 9 0 1 1 7.5 20.1L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>واتساب</a>
+  </div>
+  <p class="note">الأرقام تقريبية وقد تتغير الأسعار بشكل مفاجئ.<br>للتأكيد تواصل مع مركز اتصال زمزم <bdi dir="ltr">+962 79 100 1007</bdi></p>
 </div>
 <script>
-let RATES = { updated: "2026/12/23 21:50", sypSell: 201.40, sham: 198.65, haram: 190.20, usdSell: 0.7095 };
-let METHODS = [
-  { id: "syp",   name: "ليرة سوري",      rate: RATES.sypSell, cur: "ل.س", per: "ليرة لكل دينار" },
-  { id: "sham",  name: "شام",            rate: RATES.sham,    cur: "ل.س", per: "ليرة لكل دينار" },
-  { id: "haram", name: "الهرم",          rate: RATES.haram,   cur: "ل.س", per: "ليرة لكل دينار" },
-  { id: "usd",   name: "دولار أمريكي",   rate: 1 / RATES.usdSell, cur: "$", per: "دينار لكل دولار", show: RATES.usdSell },
-];
-let dir = "fwd", method = "syp";
+let RATES = { updated: "2026/12/24 05:20", sypBuy: 211.64, sypSell: 201.40, sham: 198.65, haram: 190.20, usdBuy: 0.7085, usdSell: 0.7095 };
 const $ = id => document.getElementById(id);
-const nf = (n, d) => n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
-$("stamp").textContent = "آخر تحديث للأسعار: " + RATES.updated;
-$("methods").innerHTML = METHODS.map(m => `<button data-m="${m.id}" class="${m.id===method?'on':''}">${m.name}<small>${m.show ?? m.rate.toFixed(2)}</small></button>`).join("");
-function calc() {
-  const m = METHODS.find(x => x.id === method);
-  const a = parseFloat($("amt").value);
-  const cur = m.id === "usd" ? "دولار" : "ليرة سوري";
-  $("amtLabel").textContent = dir === "fwd" ? "المبلغ بالدينار الأردني" : `المبلغ المطلوب (${cur})`;
-  $("resRate").textContent = `السعر: ${m.show ?? m.rate.toFixed(2)} ${m.per}`;
-  if (!(a > 0)) { $("resVal").textContent = "—"; $("resLabel").textContent = "أدخل مبلغاً"; return; }
-  if (dir === "fwd") { $("resLabel").textContent = "المبلغ الواصل تقريباً"; $("resVal").textContent = nf(a * m.rate, m.id === "usd" ? 2 : 0) + " " + m.cur; }
-  else { $("resLabel").textContent = "تحتاج تقريباً"; $("resVal").textContent = nf(a / m.rate, 2) + " د.أ"; }
+const nf = (n, d=0) => n.toLocaleString("en-US", { minimumFractionDigits:d, maximumFractionDigits:d });
+const num = el => parseFloat(String(el.value).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[^\d.]/g, ""));
+const chipRow = (id, vals) => { $(id).innerHTML = vals.map(x => `<button data-v="${x}">${nf(x)}</button>`).join(""); };
+let dirR = "fwd", dirX = "buy", dirU = "buy";
+
+function renderR() {
+  const a = num($("amtR"));
+  $("labR").textContent = dirR === "fwd" ? "المبلغ اللي بدك ترسله" : "المبلغ اللي بدك يوصل للمستلم";
+  $("curR").textContent = dirR === "fwd" ? "دينار أردني" : "ليرة سوري";
+  const ms = [{ name:"شام", logo:"sham.png", rate:RATES.sham }, { name:"الهرم", logo:"haram.png", rate:RATES.haram }];
+  $("listR").innerHTML = ms.map(m => {
+    let n = "—", u = "";
+    if (a > 0) { if (dirR === "fwd") { n = nf(a * m.rate); u = "ليرة توصل"; } else { n = nf(a / m.rate, 2); u = "دينار تدفع"; } }
+    return `<div class="opt"><img class="logo" src="${m.logo}" alt=""><div class="info"><div class="name">${m.name}</div><div class="rate">${m.rate.toFixed(2)} ليرة لكل دينار</div></div><div class="val"><div class="num">${n}</div><div class="unit">${u}</div></div></div>`;
+  }).join("");
 }
-$("methods").onclick = e => { const b = e.target.closest("button"); if (!b) return; method = b.dataset.m; document.querySelectorAll("#methods button").forEach(x => x.classList.toggle("on", x === b)); calc(); };
-$("dir").onclick = e => { const b = e.target.closest("button"); if (!b) return; dir = b.dataset.d; document.querySelectorAll("#dir button").forEach(x => x.classList.toggle("on", x === b)); calc(); };
-$("amt").oninput = calc;
-function buildMethods() {
-  METHODS = [
-    { id: "syp",   name: "ليرة سوري",    rate: RATES.sypSell, cur: "ل.س", per: "ليرة لكل دينار" },
-    { id: "sham",  name: "شام",          rate: RATES.sham,    cur: "ل.س", per: "ليرة لكل دينار" },
-    { id: "haram", name: "الهرم",        rate: RATES.haram,   cur: "ل.س", per: "ليرة لكل دينار" },
-    { id: "usd",   name: "دولار أمريكي", rate: 1 / RATES.usdSell, cur: "$", per: "دينار لكل دولار", show: RATES.usdSell },
-  ];
-  $("stamp").textContent = "آخر تحديث للأسعار: " + RATES.updated;
-  $("methods").innerHTML = METHODS.map(m => `<button data-m="${m.id}" class="${m.id===method?'on':''}">${m.name}<small>${m.show ?? m.rate.toFixed(2)}</small></button>`).join("");
-  calc();
+function renderX() {
+  const a = num($("amtX")), buy = dirX === "buy";
+  $("labX").textContent = buy ? "المبلغ اللي بتدفعه" : "كم ليرة بدك تبيع";
+  $("curX").textContent = buy ? "دينار أردني" : "ليرة سوري";
+  const rate = buy ? RATES.sypSell : RATES.sypBuy;
+  $("resXr").textContent = `السعر: ${rate.toFixed(2)} ليرة لكل دينار`;
+  $("resXt").textContent = buy ? "بتاخذ تقريباً" : "بتاخذ تقريباً (دينار)";
+  $("resXn").textContent = a > 0 ? (buy ? nf(a * rate) + " ل.س" : nf(a / rate, 2) + " د.أ") : "—";
 }
-buildMethods();
-fetch("rates.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(d => { if (d && d.sypSell > 0) { RATES = d; buildMethods(); } }).catch(() => {});
+function renderU() {
+  const a = num($("amtU")), buy = dirU === "buy";
+  $("labU").textContent = buy ? "المبلغ اللي بتدفعه" : "كم دولار بدك تبيع";
+  $("curU").textContent = buy ? "دينار أردني" : "دولار أمريكي";
+  const rate = buy ? RATES.usdSell : RATES.usdBuy;
+  $("resUr").textContent = `السعر: ${rate.toFixed(4)} دينار لكل دولار`;
+  $("resUt").textContent = buy ? "بتاخذ تقريباً" : "بتاخذ تقريباً (دينار)";
+  $("resUn").textContent = a > 0 ? (buy ? "$" + nf(a / rate, 2) : nf(a * rate, 2) + " د.أ") : "—";
+}
+function stamp() { const [d, t] = RATES.updated.split(" "); $("stamp").textContent = `أسعار ${t} • ${d}`; }
+function all() { stamp(); renderR(); renderX(); renderU(); }
+
+$("dirR").onclick = e => { const b = e.target.closest("button"); if (!b || b.dataset.d === dirR) return; dirR = b.dataset.d; $("dirR").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); $("amtR").value = dirR === "fwd" ? "100" : "20,000"; chipRow("chipsR", dirR === "fwd" ? [50,100,200,500,1000] : [10000,20000,50000,100000]); renderR(); };
+$("dirX").onclick = e => { const b = e.target.closest("button"); if (!b || b.dataset.d === dirX) return; dirX = b.dataset.d; $("dirX").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); $("amtX").value = dirX === "buy" ? "100" : "20,000"; chipRow("chipsX", dirX === "buy" ? [50,100,200,500,1000] : [10000,20000,50000,100000]); renderX(); };
+$("chipsR").onclick = e => { const b = e.target.closest("button"); if (!b) return; $("amtR").value = nf(+b.dataset.v); renderR(); };
+$("chipsX").onclick = e => { const b = e.target.closest("button"); if (!b) return; $("amtX").value = nf(+b.dataset.v); renderX(); };
+$("dirU").onclick = e => { const b = e.target.closest("button"); if (!b || b.dataset.d === dirU) return; dirU = b.dataset.d; $("dirU").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); $("amtU").value = "100"; renderU(); };
+$("chipsU").onclick = e => { const b = e.target.closest("button"); if (!b) return; $("amtU").value = nf(+b.dataset.v); renderU(); };
+$("amtR").oninput = renderR; $("amtX").oninput = renderX; $("amtU").oninput = renderU;
+chipRow("chipsR", [50,100,200,500,1000]); chipRow("chipsX", [50,100,200,500,1000]); chipRow("chipsU", [50,100,200,500,1000]); all();
+fetch("rates.json?t=" + Date.now()).then(r => r.ok ? r.json() : null).then(d => { if (d && d.sham > 0) { RATES = Object.assign({}, RATES, d); all(); } }).catch(() => {});
 </script>
 </body>
 </html>
